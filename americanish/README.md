@@ -1,7 +1,8 @@
 # Americanish — website prototype
 
-A 6-page React prototype for [Americanish Berlin](https://www.instagram.com/american.ish.berlin) with a 90s theme
-(Memphis patterns, Win95 windows, a scrolling ticker, a hit counter). All marketing content is framed in polaroids.
+A 6-page React prototype for [Americanish Berlin](https://www.instagram.com/american.ish.berlin) with a restrained
+90s look: paper tones, condensed poster type, a slow announcement ticker and film-style polaroids. All marketing
+content is framed in polaroids.
 
 ## Run it
 
@@ -16,11 +17,11 @@ npm run build    # static build in dist/ (works from any folder, uses hash routi
 | Route         | Page          | What's on it                                         |
 | ------------- | ------------- | ---------------------------------------------------- |
 | `/`           | Home          | Polaroid hero stack, intro, highlights, hours, newsletter |
-| `/story`      | Our Story     | Timeline told through polaroids, brand values        |
+| `/story`      | Story         | Timeline told through polaroids, brand values        |
 | `/goods`      | The Goods     | Filterable product/menu grid (Eats, Drinks, Merch)   |
-| `/wall`       | Polaroid Wall | Corkboard gallery with lightbox (arrow keys, Esc)    |
-| `/happenings` | Happenings    | Upcoming events with RSVP                            |
-| `/contact`    | Holla         | Contact form, address, socials                       |
+| `/wall`       | Polaroids     | Corkboard gallery with lightbox (arrow keys, Esc)    |
+| `/happenings` | Events        | Upcoming events with RSVP                            |
+| `/contact`    | Contact       | Contact form, address, socials                       |
 
 ## Swapping in real content
 
@@ -40,8 +41,8 @@ src/
   components/
     Polaroid.jsx      polaroid frame (tape, tilt, develop effect)
     Scene.jsx         SVG placeholder illustrations
-    Window.jsx        Win95-style panel
-    Layout.jsx        ticker, nav, footer, visitor counter
+    Window.jsx        labelled panel for info boxes and forms
+    Layout.jsx        ticker, nav, footer
     PageTitle.jsx
   pages/              Home, Story, Goods, Gallery, Happenings, Contact
   styles.css          theme tokens and all styles

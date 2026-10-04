@@ -4,15 +4,15 @@ import { useId } from 'react'
 // prototype has no image dependencies. Replace with real photos via `photo`.
 
 const C = {
-  pink: '#ff3e9a',
-  teal: '#00b3a4',
-  yellow: '#ffd23f',
-  purple: '#6b3df5',
-  orange: '#ff7a1a',
-  ink: '#1b1035',
-  cream: '#fff6e5',
-  red: '#e63946',
-  blue: '#2b59c3',
+  pink: '#c9707a',
+  teal: '#5f8f88',
+  yellow: '#e2b35c',
+  purple: '#5a5486',
+  orange: '#cf7a46',
+  ink: '#25221f',
+  cream: '#f1ece2',
+  red: '#a8453b',
+  blue: '#4a6787',
 }
 
 function Sky({ id, from, to }) {
@@ -56,7 +56,7 @@ const scenes = {
       ))}
       <rect x="76" y="44" width="9" height="24" fill={C.ink} />
       <rect x="22" y="20" width="56" height="14" rx="3" fill={C.ink} />
-      <text x="50" y="30.5" textAnchor="middle" fontFamily="Bungee, sans-serif" fontSize="8" fill={C.pink}>
+      <text x="50" y="30.5" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="8" fill={C.pink}>
         DINER
       </text>
       <rect y="82" width="100" height="18" fill={C.ink} />
@@ -72,7 +72,7 @@ const scenes = {
       <circle cx="37" cy="47" r="3.5" fill={C.cream} />
       <circle cx="63" cy="47" r="3.5" fill={C.cream} />
       <path d="M26 76 L32 62 L68 62 L74 76 Z" fill="#3a2a66" />
-      <text x="50" y="36.5" textAnchor="middle" fontFamily="Permanent Marker, cursive" fontSize="5" fill={C.ink}>
+      <text x="50" y="36.5" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="5" fill={C.ink}>
         mix ’96
       </text>
     </>
@@ -119,7 +119,7 @@ const scenes = {
       <rect width="100" height="100" fill={C.ink} />
       <defs>
         <filter id={`g${k}`} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="1.6" result="b" />
+          <feGaussianBlur stdDeviation="0.8" result="b" />
           <feMerge>
             <feMergeNode in="b" />
             <feMergeNode in="SourceGraphic" />
@@ -127,10 +127,10 @@ const scenes = {
         </filter>
       </defs>
       <g filter={`url(#g${k})`} fill="none" strokeLinecap="round">
-        <text x="50" y="44" textAnchor="middle" fontFamily="Permanent Marker, cursive" fontSize="15" fill="none" stroke={C.pink} strokeWidth="0.9">
+        <text x="50" y="44" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" fill="none" stroke={C.pink} strokeWidth="0.9">
           open
         </text>
-        <text x="50" y="66" textAnchor="middle" fontFamily="Bungee, sans-serif" fontSize="9" fill="none" stroke={C.teal} strokeWidth="0.7">
+        <text x="50" y="66" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="9" fill="none" stroke={C.teal} strokeWidth="0.7">
           LATE
         </text>
         <path d="M30 76 L38 72 L46 76 L54 72 L62 76 L70 72" stroke={C.yellow} strokeWidth="1.2" />
@@ -166,7 +166,7 @@ const scenes = {
         <rect key={y} x={49 - i * 0.5} y={y} width={2 + i} height={3 + i * 2} fill={C.yellow} />
       ))}
       <rect x="10" y="40" width="22" height="13" rx="2" fill={C.cream} stroke={C.ink} />
-      <text x="21" y="49" textAnchor="middle" fontFamily="Bungee, sans-serif" fontSize="6" fill={C.ink}>
+      <text x="21" y="49" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="6" fill={C.ink}>
         66
       </text>
       <rect x="20" y="53" width="2" height="15" fill={C.ink} />

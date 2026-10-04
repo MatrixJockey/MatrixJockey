@@ -3,7 +3,7 @@ import PageTitle from '../components/PageTitle.jsx'
 import Polaroid from '../components/Polaroid.jsx'
 import { goods } from '../content.js'
 
-const tilts = [-3, 2, -1, 3, -2, 1]
+const tilts = [-2, 1, -1, 2, -1, 1]
 
 export default function Goods() {
   const [cat, setCat] = useState('All')
@@ -11,8 +11,8 @@ export default function Goods() {
 
   return (
     <>
-      <PageTitle kicker="The goods" sub="Food, drinks and merch, all American-ish. Prices are placeholders for now.">
-        Get it while it’s hot
+      <PageTitle kicker="The goods" sub="Food, drinks and merch. Items and prices are placeholders for now.">
+        On the menu
       </PageTitle>
 
       <section className="section">

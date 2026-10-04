@@ -1,16 +1,9 @@
-// A Windows 95-style dialog box, used for info panels.
+// A simple labelled panel, used for info boxes and forms.
 export default function Window({ title, children, className = '' }) {
   return (
-    <section className={`win ${className}`}>
-      <header className="win__bar">
-        <span className="win__title">{title}</span>
-        <span className="win__buttons" aria-hidden="true">
-          <i>_</i>
-          <i>□</i>
-          <i>×</i>
-        </span>
-      </header>
-      <div className="win__body">{children}</div>
+    <section className={`panel ${className}`}>
+      <h2 className="panel__label">{title}</h2>
+      <div className="panel__body">{children}</div>
     </section>
   )
 }

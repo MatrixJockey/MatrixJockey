@@ -5,14 +5,14 @@ import { story } from '../content.js'
 export default function Story() {
   return (
     <>
-      <PageTitle kicker="Our story" sub="How a kid with a VHS player ended up opening a spot in Berlin.">
-        Totally true story*
+      <PageTitle kicker="Our story" sub="From a VHS player in the 90s to a room of our own in Berlin.">
+        How we got here
       </PageTitle>
 
       <section className="section timeline">
         {story.chapters.map((c, i) => (
           <article key={c.year} className={`chapter ${i % 2 ? 'chapter--flip' : ''}`}>
-            <Polaroid scene={c.scene} caption={c.caption} tilt={i % 2 ? 3 : -3} size="lg" />
+            <Polaroid scene={c.scene} caption={c.caption} tilt={i % 2 ? 2 : -2} size="lg" />
             <div className="chapter__copy">
               <span className="chapter__year">{c.year}</span>
               <h2>{c.title}</h2>
@@ -20,11 +20,10 @@ export default function Story() {
             </div>
           </article>
         ))}
-        <p className="footnote">*mostly true.</p>
       </section>
 
-      <section className="band band--teal">
-        <h2 className="section__title section__title--light">What we’re about</h2>
+      <section className="band">
+        <h2 className="section__title">What we’re about</h2>
         <ul className="values">
           {story.values.map(([t, d]) => (
             <li key={t}>

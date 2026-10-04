@@ -9,14 +9,14 @@ export default function Contact() {
 
   return (
     <>
-      <PageTitle kicker="Holla" sub="Bookings, collabs, love letters. We read everything.">
-        Gimme a call
+      <PageTitle kicker="Contact" sub="Bookings, collaborations, press or just hello. We read everything.">
+        Get in touch
       </PageTitle>
 
       <section className="section section--split">
-        <Window title="new_message.txt">
+        <Window title="Send a message">
           {sent ? (
-            <p className="win__done">✔ Message sent! We’ll get back to you faster than a 56k modem.</p>
+            <p className="form-done">Thanks, we’ve got your message and will reply within two working days.</p>
           ) : (
             <form
               className="form"
@@ -29,22 +29,22 @@ export default function Contact() {
               <input id="c-name" required />
               <label htmlFor="c-email">Email</label>
               <input id="c-email" type="email" required />
-              <label htmlFor="c-topic">What’s up?</label>
-              <select id="c-topic" defaultValue="General hello">
-                <option>General hello</option>
+              <label htmlFor="c-topic">Topic</label>
+              <select id="c-topic" defaultValue="General">
+                <option>General</option>
                 <option>Private event / booking</option>
-                <option>Collab / press</option>
+                <option>Collaboration / press</option>
                 <option>Jobs</option>
               </select>
               <label htmlFor="c-msg">Message</label>
               <textarea id="c-msg" rows="5" required />
-              <button className="btn" type="submit">Send it</button>
+              <button className="btn" type="submit">Send message</button>
             </form>
           )}
         </Window>
 
         <div className="contact-side">
-          <Polaroid scene="skyline" caption="Come find us!" tilt={4} size="lg" />
+          <Polaroid scene="skyline" caption="Find us" tilt={2} size="lg" />
           <address>
             {brand.address.map((l) => (
               <span key={l}>{l}</span>

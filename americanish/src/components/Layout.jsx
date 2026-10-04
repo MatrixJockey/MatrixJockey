@@ -2,22 +2,8 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { brand, nav, tickerItems } from '../content.js'
 
-function useVisitorCount() {
-  const [count, setCount] = useState(1996)
-  useEffect(() => {
-    try {
-      const n = Number(localStorage.getItem('ai-visits') || 1995) + 1
-      localStorage.setItem('ai-visits', String(n))
-      setCount(n)
-    } catch {
-      /* storage unavailable: keep the default */
-    }
-  }, [])
-  return String(count).padStart(7, '0')
-}
-
 function Ticker() {
-  const row = tickerItems.map((t) => `★ ${t} `).join('')
+  const row = tickerItems.map((t) => `${t}   ·   `).join('')
   return (
     <div className="ticker" aria-label={tickerItems.join(', ')}>
       <div className="ticker__track" aria-hidden="true">
@@ -31,7 +17,6 @@ function Ticker() {
 export default function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const visits = useVisitorCount()
 
   useEffect(() => {
     setOpen(false)
@@ -44,8 +29,7 @@ export default function Layout() {
       <Ticker />
       <header className="masthead">
         <NavLink to="/" className="logo" aria-label={`${brand.name} home`}>
-          <span className="logo__word">American</span>
-          <span className="logo__ish">ish</span>
+          <span className="logo__word">American<em>ish</em></span>
           <span className="logo__city">{brand.city}</span>
         </NavLink>
         <button
@@ -73,7 +57,7 @@ export default function Layout() {
         <div className="footer__grid">
           <div>
             <p className="footer__logo">
-              American<span>ish</span>
+              American<em>ish</em>
             </p>
             <p>{brand.tagline}</p>
           </div>
@@ -96,10 +80,8 @@ export default function Layout() {
           </div>
         </div>
         <div className="footer__bottom">
-          <span className="counter" aria-label={`Visitor number ${Number(visits)}`}>
-            YOU ARE VISITOR #{visits}
-          </span>
-          <span>© {new Date().getFullYear()} {brand.name} · Made with love (and Geocities energy) in Berlin</span>
+          <span>© {new Date().getFullYear()} {brand.name}</span>
+          <span>Made in Berlin</span>
         </div>
       </footer>
     </div>
