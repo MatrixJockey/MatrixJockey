@@ -3,16 +3,17 @@ import { useId } from 'react'
 // Illustrated placeholder "photos" for the polaroids, drawn as SVG so the
 // prototype has no image dependencies. Replace with real photos via `photo`.
 
+// Brand palette (see BRAND.md); `orange` is a darker Golden Rod for depth.
 const C = {
-  pink: '#c9707a',
-  teal: '#5f8f88',
-  yellow: '#e2b35c',
-  purple: '#5a5486',
-  orange: '#cf7a46',
-  ink: '#25221f',
-  cream: '#f1ece2',
-  red: '#a8453b',
-  blue: '#4a6787',
+  pink: '#bf175b', // Medium Violet Red
+  teal: '#337c71', // Sea Green
+  yellow: '#f2b422', // Golden Rod
+  purple: '#45198b', // Dark Slate Blue
+  orange: '#d98f12',
+  ink: '#0b0b0b',
+  cream: '#f7efda', // Antique White
+  red: '#bf175b',
+  blue: '#2376d5', // Royal Blue
 }
 
 function Sky({ id, from, to }) {
@@ -30,6 +31,49 @@ function Sky({ id, from, to }) {
 }
 
 const scenes = {
+  shake: (k) => (
+    <>
+      <Sky id={`m${k}`} from={C.yellow} to={C.orange} />
+      <rect y="84" width="100" height="16" fill={C.ink} />
+      <path d="M31 36 L69 36 L64 84 Q50 89 36 84 Z" fill={C.cream} stroke={C.ink} strokeWidth="1.6" />
+      <path d="M33 46 L67 46 L64 84 Q50 89 36 84 Z" fill={C.pink} />
+      <path d="M28 36 Q32 20 50 24 Q68 20 72 36 Z" fill={C.cream} stroke={C.ink} strokeWidth="1.6" />
+      <circle cx="53" cy="21" r="4.6" fill={C.red} stroke={C.ink} strokeWidth="1.2" />
+      <path d="M60 6 L52 44" stroke={C.ink} strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M60 6 L52 44" stroke={C.cream} strokeWidth="1.2" strokeDasharray="4 4" strokeLinecap="round" />
+    </>
+  ),
+  coffee: (k) => (
+    <>
+      <Sky id={`o${k}`} from={C.teal} to={C.blue} />
+      <path d="M42 18 q-5 7 0 13 t0 12 M54 14 q-5 7 0 13 t0 12" stroke={C.cream} strokeWidth="2.2" fill="none" strokeLinecap="round" opacity="0.85" />
+      <path d="M26 48 H68 L64 82 Q47 88 30 82 Z" fill={C.cream} stroke={C.ink} strokeWidth="1.6" />
+      <ellipse cx="47" cy="48" rx="21" ry="4.5" fill="#4a2c1a" stroke={C.ink} strokeWidth="1.4" />
+      <path d="M68 54 Q84 54 82 66 Q80 76 65 74" fill="none" stroke={C.ink} strokeWidth="3.2" strokeLinecap="round" />
+      <ellipse cx="47" cy="88" rx="32" ry="4.5" fill={C.ink} />
+      <rect x="30" y="58" width="34" height="9" fill={C.yellow} />
+    </>
+  ),
+  pie: (k) => (
+    <>
+      <Sky id={`i${k}`} from={C.blue} to={C.purple} />
+      <ellipse cx="50" cy="80" rx="38" ry="8" fill={C.cream} stroke={C.ink} strokeWidth="1.5" />
+      <path d="M18 70 L82 56 L82 70 Q50 82 18 76 Z" fill={C.orange} stroke={C.ink} strokeWidth="1.6" />
+      <path d="M18 60 L82 46 L82 56 L18 70 Z" fill={C.pink} stroke={C.ink} strokeWidth="1.4" />
+      <path d="M18 50 Q50 28 82 44 L82 46 L18 60 Z" fill={C.yellow} stroke={C.ink} strokeWidth="1.6" />
+      <path d="M30 50 L36 56 M46 44 L52 50 M62 42 L68 48" stroke={C.ink} strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
+  cookie: (k) => (
+    <>
+      <Sky id={`e${k}`} from={C.purple} to={C.pink} />
+      <ellipse cx="50" cy="82" rx="36" ry="7" fill={C.cream} stroke={C.ink} strokeWidth="1.5" />
+      <path d="M50 26 a28 28 0 1 0 22 46 a9 9 0 0 1 0 -14 a9 9 0 0 1 -6 -16 a28 28 0 0 0 -16 -16 z" fill="#d9962a" stroke={C.ink} strokeWidth="1.8" />
+      {[[40, 42], [58, 36], [34, 60], [52, 56], [64, 66], [44, 72], [70, 48]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={3 + (i % 2)} fill="#3a2214" />
+      ))}
+    </>
+  ),
   sunset: (k) => (
     <>
       <Sky id={`s${k}`} from={C.purple} to={C.pink} />
@@ -56,7 +100,7 @@ const scenes = {
       ))}
       <rect x="76" y="44" width="9" height="24" fill={C.ink} />
       <rect x="22" y="20" width="56" height="14" rx="3" fill={C.ink} />
-      <text x="50" y="30.5" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="8" fill={C.pink}>
+      <text x="50" y="30.5" textAnchor="middle" fontFamily="Inter Tight, Arial, sans-serif" fontWeight="600" fontSize="8" fill={C.pink}>
         DINER
       </text>
       <rect y="82" width="100" height="18" fill={C.ink} />
@@ -72,7 +116,7 @@ const scenes = {
       <circle cx="37" cy="47" r="3.5" fill={C.cream} />
       <circle cx="63" cy="47" r="3.5" fill={C.cream} />
       <path d="M26 76 L32 62 L68 62 L74 76 Z" fill="#3a2a66" />
-      <text x="50" y="36.5" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="5" fill={C.ink}>
+      <text x="50" y="36.5" textAnchor="middle" fontFamily="Inter Tight, Arial, sans-serif" fontWeight="500" fontSize="5" fill={C.ink}>
         mix ’96
       </text>
     </>
@@ -127,10 +171,10 @@ const scenes = {
         </filter>
       </defs>
       <g filter={`url(#g${k})`} fill="none" strokeLinecap="round">
-        <text x="50" y="44" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" fill="none" stroke={C.pink} strokeWidth="0.9">
+        <text x="50" y="44" textAnchor="middle" fontFamily="Inter Tight, Arial, sans-serif" fontWeight="500" fontSize="15" fill="none" stroke={C.pink} strokeWidth="0.9">
           open
         </text>
-        <text x="50" y="66" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="9" fill="none" stroke={C.teal} strokeWidth="0.7">
+        <text x="50" y="66" textAnchor="middle" fontFamily="Inter Tight, Arial, sans-serif" fontWeight="600" fontSize="9" fill="none" stroke={C.teal} strokeWidth="0.7">
           LATE
         </text>
         <path d="M30 76 L38 72 L46 76 L54 72 L62 76 L70 72" stroke={C.yellow} strokeWidth="1.2" />
@@ -166,7 +210,7 @@ const scenes = {
         <rect key={y} x={49 - i * 0.5} y={y} width={2 + i} height={3 + i * 2} fill={C.yellow} />
       ))}
       <rect x="10" y="40" width="22" height="13" rx="2" fill={C.cream} stroke={C.ink} />
-      <text x="21" y="49" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="6" fill={C.ink}>
+      <text x="21" y="49" textAnchor="middle" fontFamily="Inter Tight, Arial, sans-serif" fontWeight="600" fontSize="6" fill={C.ink}>
         66
       </text>
       <rect x="20" y="53" width="2" height="15" fill={C.ink} />

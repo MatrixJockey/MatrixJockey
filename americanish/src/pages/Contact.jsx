@@ -9,7 +9,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageTitle kicker="Contact" sub="Bookings, collaborations, press or just hello. We read everything.">
+      <PageTitle kicker="Contact" sub="Bookings, collaborations, press or just hello. The quickest way to reach us is Instagram.">
         Get in touch
       </PageTitle>
 
@@ -49,10 +49,12 @@ export default function Contact() {
             {brand.address.map((l) => (
               <span key={l}>{l}</span>
             ))}
-            <a href={`mailto:${brand.email}`}>{brand.email}</a>
-            <a href={brand.instagram} target="_blank" rel="noreferrer">
-              {brand.handle}
-            </a>
+            {brand.email && <a href={`mailto:${brand.email}`}>{brand.email}</a>}
+            {brand.socials.slice(0, 3).map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+                {s.label}
+              </a>
+            ))}
           </address>
         </div>
       </section>

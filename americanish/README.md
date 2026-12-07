@@ -12,6 +12,11 @@ npm run dev      # local dev server
 npm run build    # static build in dist/ (works from any folder, uses hash routing)
 ```
 
+## Brand
+
+The look follows the American-ish brand guide (colours, type, wordmark rules). What the site takes from it, and
+what is still a stand-in (the typeface, the logo files, the illustrations), is listed in [BRAND.md](BRAND.md).
+
 ## 3D
 
 - **Home**: three polaroids floating in 3D. Drag to turn them, hover to lift one, click to open its page.

@@ -2,6 +2,7 @@ import { Suspense, lazy, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Polaroid from '../components/Polaroid.jsx'
 import Window from '../components/Window.jsx'
+import Wordmark from '../components/Wordmark.jsx'
 import { brand, home } from '../content.js'
 import { use3D } from '../three/support.js'
 
@@ -24,9 +25,9 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero__copy">
-          <span className="eyebrow">Kreuzberg, Berlin</span>
-          <h1 className="hero__title">
-            American<em>ish</em>
+          <span className="eyebrow">{brand.descriptor} · {brand.city}</span>
+          <h1 className="hero__title" aria-label={brand.name}>
+            <Wordmark className="wm--hero" />
           </h1>
           <p className="hero__tagline">{brand.tagline}</p>
           <div className="btn-row">
@@ -51,7 +52,7 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Inside Americanish</h2>
+        <h2 className="section__title">Inside American-ish</h2>
         <div className="corkboard">
           {home.highlights.map((h) => (
             <Link key={h.to} to={h.to} className="corkboard__item">
@@ -75,6 +76,7 @@ export default function Home() {
               ))}
             </tbody>
           </table>
+          {brand.hoursNote && <p className="fine">{brand.hoursNote}</p>}
         </Window>
         <Window title="Newsletter">
           {joined ? (

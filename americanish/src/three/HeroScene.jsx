@@ -16,9 +16,9 @@ function Rig() {
 }
 
 const LAYOUT = [
-  { position: [-0.85, 0.3, -0.25], spin: -10 },
-  { position: [0.9, 0.5, -0.5], spin: 8 },
-  { position: [0.05, -0.45, 0.35], spin: -4 },
+  { position: [-0.95, 0.4, -0.25], spin: -10 },
+  { position: [0.95, 0.5, -0.5], spin: 8 },
+  { position: [0, -0.5, 0.35], spin: -4 },
 ]
 
 // Three polaroids floating in space. Drag to turn the stack, hover to lift

@@ -1,122 +1,146 @@
 // All site copy and marketing content lives here so it can be swapped for
-// real Americanish material without touching the components.
+// real American-ish material without touching the components.
 //
 // Every polaroid takes either:
 //   photo: '/path/or/url.jpg'   -> a real image inside the polaroid frame
-//   scene: 'sunset' | 'diner' | 'cassette' | 'skyline' | 'palms' | 'neon'
-//          | 'boombox' | 'roadtrip' | 'tv'   -> an illustrated placeholder
+//   scene: 'shake' | 'coffee' | 'pie' | 'cookie' | 'sunset' | 'diner' | 'cassette'
+//          | 'skyline' | 'palms' | 'neon' | 'boombox' | 'roadtrip' | 'tv'
+//          -> an illustrated placeholder
 // Drop real photos into /public/photos and reference them as 'photos/x.jpg'.
 
 export const brand = {
-  name: 'Americanish',
-  tagline: 'A little bit American. A lot Berlin.',
+  name: 'American-ish',
+  tagline: 'Culture, comfort, and a whole vibe.',
+  descriptor: 'Café and cultural platform',
   city: 'Berlin',
+  // Facts below come from the brand's Linktree. Still to confirm: a public
+  // contact email (left empty on purpose) and the pop-up's exact address.
+  email: '',
+  address: ['Pop-up at Bikini Berlin', 'Berlin'],
+  hours: [['While the pop-up is open', '10:00 – 20:00']],
+  hoursNote: 'Check Instagram for the latest opening times.',
   instagram: 'https://www.instagram.com/american.ish.berlin',
   handle: '@american.ish.berlin',
-  email: 'hello@americanish.berlin',
-  address: ['Somewhere in Kreuzberg', '10999 Berlin'],
-  hours: [
-    ['Mon', 'Closed'],
-    ['Tue – Thu', '12:00 – 22:00'],
-    ['Fri – Sat', '12:00 – late'],
-    ['Sun', '12:00 – 20:00'],
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/american.ish.berlin' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@american.ish' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@American-ish' },
+    { label: 'Facebook', href: 'https://www.facebook.com/american.ish.berlin' },
+    { label: 'Spotify playlist', href: 'https://open.spotify.com/playlist/1KTVwbxIhkKo6Bc7isa1FK' },
   ],
 }
 
 export const nav = [
   { to: '/', label: 'Home' },
   { to: '/story', label: 'Story' },
-  { to: '/goods', label: 'The Goods' },
+  { to: '/goods', label: 'The Menu' },
   { to: '/wall', label: 'Polaroids' },
   { to: '/shop', label: 'Shop' },
-  { to: '/happenings', label: 'Events' },
+  { to: '/happenings', label: 'Sets & events' },
   { to: '/contact', label: 'Contact' },
 ]
 
 export const tickerItems = [
-  'Now open in Berlin',
+  'Pop-up now open at Bikini Berlin',
+  'Open 10:00 – 20:00',
   'Follow @american.ish.berlin',
-  'New merch in the online shop',
-  'Kitchen open until late Fri & Sat',
+  'Merch in the online shop',
 ]
 
 export const home = {
   heroPolaroids: [
-    { scene: 'sunset', caption: 'Summer, ’96', tilt: -3, to: '/wall' },
-    { scene: 'diner', caption: 'Booth no. 4', tilt: 2, to: '/goods' },
+    { scene: 'coffee', caption: 'Coffee', tilt: -3, to: '/goods' },
+    { scene: 'shake', caption: 'Milkshake', tilt: 2, to: '/goods' },
     { scene: 'skyline', caption: 'Berlin', tilt: -1, to: '/story' },
   ],
   intro:
-    'Americanish takes the America we grew up with on VHS (road trips, diners, mixtapes) and brings it home to Berlin. Familiar, but not quite. American, but only -ish.',
+    'American-ish remixes the ’90s and early 2000s: decades blur, cultures mix, nostalgia meets modern identity. Familiar, but never expected. A café and cultural platform serving up culture, comfort and a whole vibe.',
   highlights: [
-    { scene: 'cassette', caption: 'This week', title: 'The Goods', text: 'Food and drinks.', to: '/goods', tilt: -2 },
-    { scene: 'neon', caption: 'Friday night', title: 'Events', text: 'What’s coming up.', to: '/happenings', tilt: 1 },
-    { scene: 'palms', caption: 'From the crew', title: 'Polaroids', text: 'Snapshots from the room.', to: '/wall', tilt: -1 },
+    { scene: 'pie', caption: 'Comfort', title: 'The menu', text: 'Food and drinks.', to: '/goods', tilt: -2 },
+    { scene: 'cassette', caption: 'Culture', title: 'Sets & events', text: 'DJ sets and what’s coming up.', to: '/happenings', tilt: 1 },
+    { scene: 'neon', caption: 'A whole vibe', title: 'Polaroids', text: 'Snapshots from the room.', to: '/wall', tilt: -1 },
   ],
 }
 
 export const story = {
+  intro: 'Where decades remix, cultures blur and nostalgia meets modern identity.',
   chapters: [
     {
-      year: '1994',
-      scene: 'tv',
-      caption: 'Saturday mornings',
-      title: 'It started with a TV',
-      text: 'Cartoons, sitcoms and music videos. We grew up in Germany watching an America that was louder and brighter than anything around us, and partly made up.',
+      year: 'Remix',
+      scene: 'cassette',
+      caption: 'Side A, side B',
+      title: 'The ’90s, played back differently',
+      text: 'We take the ’90s and early 2000s (the food, the music, the colours) and mix them with Berlin today. It should feel familiar, and then surprise you.',
     },
     {
-      year: '2009',
-      scene: 'roadtrip',
-      caption: 'Route 66',
-      title: 'Then the road trip',
-      text: 'One rental car, three friends and a lot of diners. The real thing was different from the TV version, and in many ways better.',
-    },
-    {
-      year: 'Today',
+      year: 'Duality',
       scene: 'skyline',
-      caption: 'Home',
-      title: 'Now, Americanish',
-      text: 'Back in Berlin we kept missing that feeling, so we built a place for it. Not quite American. American-ish.',
+      caption: 'Berlin',
+      title: 'American, but only -ish',
+      text: 'Structure and spontaneity, comfort and culture, nostalgia and something new. We like keeping both in the room at the same time.',
+    },
+    {
+      year: 'Connection',
+      scene: 'shake',
+      caption: 'One to share',
+      title: 'The dash is the point',
+      text: 'The dash in our name stands for connection: between people, between places, between what you remember and what you haven’t tried yet.',
     },
   ],
   values: [
-    ['Generous', 'Big plates, long tables, no rush.'],
-    ['Local', 'We work with Berlin suppliers and makers wherever we can.'],
-    ['Open door', 'Everyone is welcome, regulars and first-timers alike.'],
+    ['Comfort', 'Good food and drinks you’ll want to come back for.'],
+    ['Culture', 'Music, sets and events that give the place its pulse.'],
+    ['A whole vibe', 'Come hang while we’re here.'],
   ],
 }
 
-// Placeholder line-up. Swap names, prices and scenes for the real items.
+// Sample menu. Names come from the illustrations in the brand guide; items
+// and prices are placeholders until the real menu is added.
 export const goods = {
   categories: ['All', 'Eats', 'Drinks'],
   items: [
-    { name: 'The Classic', category: 'Eats', price: '€11.50', scene: 'diner', caption: 'The Classic', tag: 'Bestseller' },
-    { name: 'Loaded Fries', category: 'Eats', price: '€6.00', scene: 'sunset', caption: 'Loaded fries' },
-    { name: 'Sunday Pancakes', category: 'Eats', price: '€9.00', scene: 'palms', caption: 'Sunday stack' },
-    { name: 'Root Beer Float', category: 'Drinks', price: '€5.50', scene: 'neon', caption: 'Root beer float', tag: 'New' },
-    { name: 'Thick Shake', category: 'Drinks', price: '€6.50', scene: 'cassette', caption: 'Vanilla shake' },
-    { name: 'Bottomless Filter', category: 'Drinks', price: '€3.50', scene: 'tv', caption: 'Filter coffee' },
+    { name: 'Milkshake', category: 'Drinks', price: '€6.50', scene: 'shake', caption: 'Milkshake' },
+    { name: 'Iced coffee', category: 'Drinks', price: '€4.50', scene: 'coffee', caption: 'Iced coffee' },
+    { name: 'Coffee', category: 'Drinks', price: '€3.20', scene: 'coffee', caption: 'Coffee' },
+    { name: 'Slice of pie', category: 'Eats', price: '€5.50', scene: 'pie', caption: 'Slice of pie' },
+    { name: 'Chocolate chip cookie', category: 'Eats', price: '€3.50', scene: 'cookie', caption: 'Cookie' },
+    { name: 'Brownie', category: 'Eats', price: '€4.00', scene: 'cookie', caption: 'Brownie' },
   ],
 }
 
+// Placeholder pictures until real photos are added.
 export const gallery = [
-  { scene: 'sunset', caption: 'Golden hour, terrace' },
-  { scene: 'diner', caption: 'Opening night' },
+  { scene: 'shake', caption: 'Milkshake' },
+  { scene: 'coffee', caption: 'Coffee' },
   { scene: 'neon', caption: 'Lights on' },
-  { scene: 'cassette', caption: 'First mixtape' },
-  { scene: 'skyline', caption: 'From the roof' },
-  { scene: 'boombox', caption: 'Block party, ’25' },
-  { scene: 'palms', caption: 'Summer menu' },
-  { scene: 'roadtrip', caption: 'Where it began' },
-  { scene: 'tv', caption: 'Cartoon brunch' },
-  { scene: 'sunset', caption: 'Last call' },
-  { scene: 'neon', caption: 'Pinball night' },
-  { scene: 'diner', caption: 'The regulars' },
+  { scene: 'pie', caption: 'Slice of pie' },
+  { scene: 'skyline', caption: 'Berlin' },
+  { scene: 'cassette', caption: 'Side A' },
+  { scene: 'cookie', caption: 'Cookie' },
+  { scene: 'sunset', caption: 'Golden hour' },
+  { scene: 'boombox', caption: 'Sound' },
+  { scene: 'palms', caption: 'Summer' },
+  { scene: 'tv', caption: 'Rewind' },
+  { scene: 'diner', caption: 'Comfort' },
 ]
 
+// DJ sets recorded at American-ish Berlin (from the brand's YouTube).
+// Add upcoming events here with a `date` like 'Fri 17 Oct' and an optional `time`.
 export const happenings = [
-  { date: 'Fri 17 Oct', time: '20:00', title: 'Prom Night ’99', text: 'Our take on the American prom. Dress up if you like, slow dances optional.', scene: 'neon', caption: 'Prom night' },
-  { date: 'Sun 26 Oct', time: '11:00', title: 'Cartoon Brunch', text: 'Pancakes, a cereal bar and Saturday morning cartoons on the big screen.', scene: 'tv', caption: 'Brunch' },
-  { date: 'Fri 31 Oct', time: '19:30', title: 'Halloween Drive-In', text: 'A B-movie double feature in the courtyard. Blankets provided.', scene: 'roadtrip', caption: 'Drive-in' },
-  { date: 'Sat 15 Nov', time: '21:00', title: 'Mixtape Swap', text: 'Bring a tape, take a tape. DJs playing 90s records all night.', scene: 'cassette', caption: 'Tape swap' },
+  {
+    date: 'Set 002 · Evening',
+    title: 'Inner Pulse',
+    text: 'Groovy and soulful house. Vol. 2, recorded at American-ish Berlin 002.',
+    scene: 'neon',
+    caption: 'Inner Pulse',
+    href: 'https://youtu.be/GJ-j9hQy2vg',
+  },
+  {
+    date: 'Set 001 · Late afternoon',
+    title: 'AR!A',
+    text: 'Groovy, funky, tech house. Vol. 1, recorded at American-ish Berlin 001.',
+    scene: 'cassette',
+    caption: 'AR!A',
+    href: 'https://youtu.be/L5Anyc8BpjU',
+  },
 ]

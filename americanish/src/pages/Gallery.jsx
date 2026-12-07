@@ -29,7 +29,7 @@ export default function Gallery() {
 
   return (
     <>
-      <PageTitle kicker="Polaroids" sub={`Snapshots from the room. Tag ${brand.handle} to be featured.`}>
+      <PageTitle kicker="Polaroids" sub={`Pictures from the room, once real photos are added. Tag ${brand.handle} to be featured.`}>
         From the wall
       </PageTitle>
 

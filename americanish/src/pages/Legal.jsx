@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
 import PageTitle from '../components/PageTitle.jsx'
-import { brand } from '../content.js'
 
 // Pages a German online shop must have. The text below is a checklist of
 // what each page needs, NOT finished legal text: have a lawyer or a legal
@@ -15,7 +14,7 @@ export const legalPages = [
     needs: [
       'Full legal name of the business owner or company, and its legal form',
       'Postal address (no P.O. box)',
-      `Email (${brand.email}) and a second fast contact route, e.g. a phone number`,
+      'An email address and a second fast contact route, e.g. a phone number',
       'Commercial register and number, if registered',
       'VAT ID (USt-IdNr.), if you have one',
       'Person responsible for content (§ 18 MStV)',

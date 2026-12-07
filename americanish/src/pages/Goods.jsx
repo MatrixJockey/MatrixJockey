@@ -11,8 +11,8 @@ export default function Goods() {
 
   return (
     <>
-      <PageTitle kicker="The goods" sub="Food and drinks. Items and prices are placeholders for now. Merch is in the online shop.">
-        On the menu
+      <PageTitle kicker="The menu" sub="Comfort food and drinks. These are sample items and prices. Merch is in the online shop.">
+        Comfort, served
       </PageTitle>
 
       <section className="section">

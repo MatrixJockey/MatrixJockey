@@ -5,8 +5,8 @@ import { story } from '../content.js'
 export default function Story() {
   return (
     <>
-      <PageTitle kicker="Our story" sub="From a VHS player in the 90s to a room of our own in Berlin.">
-        How we got here
+      <PageTitle kicker="Our story" sub={story.intro}>
+        Familiar, but never expected
       </PageTitle>
 
       <section className="section timeline">

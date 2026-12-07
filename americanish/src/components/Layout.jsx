@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Link } from 'react-router-dom'
 import { brand, nav, tickerItems } from '../content.js'
+import Wordmark from './Wordmark.jsx'
 import CartDrawer from '../shop/CartDrawer.jsx'
 import { useCart } from '../shop/cart.jsx'
 import { legalPages } from '../pages/Legal.jsx'
@@ -34,7 +35,9 @@ export default function Layout() {
       <Ticker />
       <header className="masthead">
         <NavLink to="/" className="logo" aria-label={`${brand.name} home`}>
-          <span className="logo__word">American<em>ish</em></span>
+          <span className="logo__word">
+            <Wordmark />
+          </span>
           <span className="logo__city">{brand.city}</span>
         </NavLink>
         <button
@@ -66,9 +69,10 @@ export default function Layout() {
         <div className="footer__grid">
           <div>
             <p className="footer__logo">
-              American<em>ish</em>
+              <Wordmark />
             </p>
             <p>{brand.tagline}</p>
+            <p className="footer__descriptor">{brand.descriptor}, {brand.city}</p>
           </div>
           <div>
             <h2>Find us</h2>
@@ -77,15 +81,19 @@ export default function Layout() {
             ))}
           </div>
           <div>
-            <h2>Say hi</h2>
-            <p>
-              <a href={`mailto:${brand.email}`}>{brand.email}</a>
-            </p>
-            <p>
-              <a href={brand.instagram} target="_blank" rel="noreferrer">
-                {brand.handle}
-              </a>
-            </p>
+            <h2>Follow</h2>
+            {brand.email && (
+              <p>
+                <a href={`mailto:${brand.email}`}>{brand.email}</a>
+              </p>
+            )}
+            {brand.socials.map((s) => (
+              <p key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              </p>
+            ))}
           </div>
         </div>
         <div className="footer__bottom">
