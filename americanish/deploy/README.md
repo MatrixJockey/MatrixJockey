@@ -55,7 +55,53 @@ To watch progress: `ssh root@<droplet-ip> tail -f /var/log/cloud-init-output.log
 
 Caddy fetches and renews the certificates itself. HTTP redirects to HTTPS.
 
-## 3. Ship updates
+## 3. Turn on the shop (Stripe)
+
+Until Stripe is connected, the shop shows sample products and the checkout
+button is disabled ("Checkout not connected yet").
+
+**In the Stripe dashboard** (start in *test mode*):
+
+1. **Products**: add one product per shop item, with a photo and a short
+   description. Add one *one-time* price per option (size, colour) and give
+   each price a **nickname** like `S`, `M`, `L`. Optional product metadata:
+   `order` (sort position), `caption` (the handwritten polaroid caption),
+   `scene` (placeholder illustration if there's no photo), `hidden=true`.
+2. **Developers → Webhooks → Add endpoint**:
+   `https://<your-domain>/api/webhook`, event `checkout.session.completed`
+   (and `checkout.session.async_payment_succeeded`). Copy the signing secret.
+3. **Settings → Public details**: add your terms of service URL, then set
+   `STRIPE_REQUIRE_TERMS=true` below so buyers must accept them.
+4. For automatic VAT, set up **Stripe Tax** and set `STRIPE_AUTOMATIC_TAX=true`.
+   (Selling worldwide means non-EU sales need their own tax and customs
+   handling. Check this with a tax advisor.)
+
+**On the droplet**, edit `/etc/americanish/secrets.env` (readable by root
+only), then run `americanish-deploy`:
+
+```bash
+STRIPE_SECRET_KEY=sk_test_...        # a restricted key works too (rk_test_...)
+STRIPE_WEBHOOK_SECRET=whsec_...
+```
+
+Use the **test** keys first and pay with Stripe's test card `4242 4242 4242 4242`
+(any future date, any CVC). Paid orders appear in the Stripe dashboard and are
+also appended to `/var/lib/docker/volumes/americanish_orders/_data/orders.jsonl`.
+Only switch to `sk_live_...` keys after the legal pages (below) have their final
+text. The API logs `Stripe test` or `Stripe LIVE` on start so you can tell which.
+
+Shipping prices default to Germany €4.90, EU €9.90, rest of world €17.90. Change
+them with `SHIPPING_DE_CENTS`, `SHIPPING_EU_CENTS`, `SHIPPING_WORLD_CENTS`, or
+create Shipping Rates in Stripe and set `SHIPPING_RATE_DE`, `SHIPPING_RATE_EU`,
+`SHIPPING_RATE_WORLD` to their `shr_...` ids. Russia and Belarus are never shipped
+to; add more with `SHIP_BLOCKED=XX,YY`.
+
+**Before taking real orders**, the shop needs final text on its legal pages
+(Imprint, Privacy policy, Terms, Returns, Shipping & payment; the placeholders
+in the site list what each must cover). German shops are legally required to have
+them, and a lawyer or legal-text service should write them.
+
+## 4. Ship updates
 
 Push to the `americanish-site` branch, then:
 
@@ -78,6 +124,8 @@ docker compose down
 
 - The droplet's firewall (ufw) allows only SSH, HTTP and HTTPS.
 - Security updates install automatically (`unattended-upgrades`).
+- The shop API (`/api/...`) runs in its own container. Customers never send
+  prices: the server checks every item against the catalogue in Stripe.
 - `/healthz` on the web container returns `ok`. Docker uses it to report
   whether the container is healthy (`docker compose ps`).
 - Cost: the default size is DigitalOcean's smallest regular droplet,

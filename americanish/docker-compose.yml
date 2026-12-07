@@ -1,4 +1,4 @@
-# The site (nginx) behind Caddy, which handles HTTPS certificates.
+# The site (nginx) and the shop API (Node) behind Caddy, which handles HTTPS.
 services:
   web:
     build: .
@@ -7,11 +7,28 @@ services:
     expose:
       - "80"
 
+  api:
+    build: ./server
+    image: americanish-api
+    restart: unless-stopped
+    expose:
+      - "8787"
+    # Stripe keys live outside the repository; see deploy/README.md
+    env_file:
+      - path: ${SECRETS_FILE:-./secrets.env}
+        required: false
+    environment:
+      SITE_URL: ${SITE_URL:-http://localhost}
+      ORDERS_FILE: /data/orders.jsonl
+    volumes:
+      - orders:/data
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
     depends_on:
       - web
+      - api
     ports:
       - "80:80"
       - "443:443"
@@ -24,5 +41,6 @@ services:
       - caddy_config:/config
 
 volumes:
+  orders:
   caddy_data:
   caddy_config:

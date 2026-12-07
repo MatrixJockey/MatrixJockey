@@ -11,7 +11,7 @@ export default function Goods() {
 
   return (
     <>
-      <PageTitle kicker="The goods" sub="Food, drinks and merch. Items and prices are placeholders for now.">
+      <PageTitle kicker="The goods" sub="Food and drinks. Items and prices are placeholders for now. Merch is in the online shop.">
         On the menu
       </PageTitle>
 

@@ -8,5 +8,11 @@
 		X-Frame-Options SAMEORIGIN
 		-Server
 	}
-	reverse_proxy web:80
+	# the shop API: products, checkout and Stripe's webhook
+	handle /api/* {
+		reverse_proxy api:8787
+	}
+	handle {
+		reverse_proxy web:80
+	}
 }

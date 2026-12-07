@@ -21,6 +21,15 @@ npm run build    # static build in dist/ (works from any folder, uses hash routi
 The 3D code is loaded only on those pages, and falls back to the flat layout when WebGL is
 unavailable or the visitor has turned on reduced motion.
 
+## Shop
+
+Merch is sold through Stripe Checkout (`/shop`). The cart is kept in the visitor's browser;
+payment happens on Stripe's hosted page. A small Node API in `server/` lists the products
+from Stripe, creates checkout sessions and records paid orders (Stripe webhook). It runs in
+demo mode, with sample products and checkout disabled, until `STRIPE_SECRET_KEY` is set.
+Tests (`cd server && npm test`) run against Stripe's `stripe-mock`.
+Setup is in [deploy/README.md](deploy/README.md).
+
 ## Deploy
 
 The site ships as a Docker image (nginx) behind Caddy for HTTPS, and runs on its own

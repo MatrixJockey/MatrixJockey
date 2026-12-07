@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { brand, nav, tickerItems } from '../content.js'
+import CartDrawer from '../shop/CartDrawer.jsx'
+import { useCart } from '../shop/cart.jsx'
+import { legalPages } from '../pages/Legal.jsx'
 
 function Ticker() {
   const row = tickerItems.map((t) => `${t}   ·   `).join('')
@@ -17,6 +21,7 @@ function Ticker() {
 export default function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const cart = useCart()
 
   useEffect(() => {
     setOpen(false)
@@ -47,7 +52,11 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        <button className="cart-btn" onClick={() => cart.setOpen(true)} aria-label={`Cart, ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}>
+          Cart<span className="cart-btn__count">{cart.count}</span>
+        </button>
       </header>
+      <CartDrawer />
 
       <main id="main">
         <Outlet />
@@ -81,7 +90,13 @@ export default function Layout() {
         </div>
         <div className="footer__bottom">
           <span>© {new Date().getFullYear()} {brand.name}</span>
-          <span>Made in Berlin</span>
+          <nav className="footer__legal" aria-label="Legal">
+            {legalPages.map((p) => (
+              <Link key={p.id} to={`/legal/${p.id}`}>
+                {p.title}
+              </Link>
+            ))}
+          </nav>
         </div>
       </footer>
     </div>
