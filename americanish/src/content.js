@@ -41,9 +41,9 @@ export const tickerItems = [
 
 export const home = {
   heroPolaroids: [
-    { scene: 'sunset', caption: 'Summer, ’96', tilt: -3 },
-    { scene: 'diner', caption: 'Booth no. 4', tilt: 2 },
-    { scene: 'skyline', caption: 'Berlin', tilt: -1 },
+    { scene: 'sunset', caption: 'Summer, ’96', tilt: -3, to: '/wall' },
+    { scene: 'diner', caption: 'Booth no. 4', tilt: 2, to: '/goods' },
+    { scene: 'skyline', caption: 'Berlin', tilt: -1, to: '/story' },
   ],
   intro:
     'Americanish takes the America we grew up with on VHS (road trips, diners, mixtapes) and brings it home to Berlin. Familiar, but not quite. American, but only -ish.',

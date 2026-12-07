@@ -193,7 +193,7 @@ export default function Scene({ name = 'sunset', label }) {
   const draw = scenes[name] ?? scenes.sunset
   const key = useId().replace(/:/g, '')
   return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label ?? `${name} illustration`}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label ?? `${name} illustration`}>
       {draw(key)}
     </svg>
   )

@@ -1,11 +1,24 @@
-import { Link } from 'react-router-dom'
+import { Suspense, lazy, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import Polaroid from '../components/Polaroid.jsx'
 import Window from '../components/Window.jsx'
 import { brand, home } from '../content.js'
-import { useState } from 'react'
+import { use3D } from '../three/support.js'
+
+const HeroScene = lazy(() => import('../three/HeroScene.jsx'))
+
+function FlatStack() {
+  return home.heroPolaroids.map((p, i) => (
+    <Link key={i} to={p.to} className={`hero__p hero__p--${i}`} aria-label={p.caption}>
+      <Polaroid {...p} size="lg" />
+    </Link>
+  ))
+}
 
 export default function Home() {
   const [joined, setJoined] = useState(false)
+  const has3D = use3D()
+  const navigate = useNavigate()
 
   return (
     <>
@@ -21,10 +34,15 @@ export default function Home() {
             <Link to="/happenings" className="btn btn--alt">Upcoming events</Link>
           </div>
         </div>
-        <div className="hero__stack">
-          {home.heroPolaroids.map((p, i) => (
-            <Polaroid key={i} {...p} size="lg" className={`hero__p hero__p--${i}`} />
-          ))}
+        <div className={`hero__stack ${has3D ? 'hero__stack--3d' : ''}`}>
+          {has3D ? (
+            <Suspense fallback={<FlatStack />}>
+              <HeroScene items={home.heroPolaroids} onSelect={(i) => navigate(home.heroPolaroids[i].to)} />
+              <p className="hint">Drag to turn · click a photo</p>
+            </Suspense>
+          ) : (
+            <FlatStack />
+          )}
         </div>
       </section>
 

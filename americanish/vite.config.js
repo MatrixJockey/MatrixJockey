@@ -5,4 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: './',
+  // three.js is loaded lazily, only on pages with a 3D view
+  build: { chunkSizeWarningLimit: 1300 },
 })
