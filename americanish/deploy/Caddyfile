@@ -1,0 +1,12 @@
+# SITE_ADDRESS is ":80" for plain HTTP on the droplet's IP, or your domain
+# (e.g. "americanish.berlin, www.americanish.berlin") for automatic HTTPS.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+	reverse_proxy web:80
+}

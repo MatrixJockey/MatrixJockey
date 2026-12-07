@@ -2,7 +2,7 @@
 
 A 6-page React prototype for [Americanish Berlin](https://www.instagram.com/american.ish.berlin) with a restrained
 90s look: paper tones, condensed poster type, a slow announcement ticker and film-style polaroids. All marketing
-content is framed in polaroids.
+content is framed in polaroids, with a 3D layer built on three.js (react-three-fiber).
 
 ## Run it
 
@@ -11,6 +11,20 @@ npm install
 npm run dev      # local dev server
 npm run build    # static build in dist/ (works from any folder, uses hash routing)
 ```
+
+## 3D
+
+- **Home**: three polaroids floating in 3D. Drag to turn them, hover to lift one, click to open its page.
+- **Polaroids**: a 3D carousel. Drag, swipe or use the arrows to spin it; click a photo to open it.
+- **Everywhere**: flat polaroids tilt towards the mouse.
+
+The 3D code is loaded only on those pages, and falls back to the flat layout when WebGL is
+unavailable or the visitor has turned on reduced motion.
+
+## Deploy
+
+The site ships as a Docker image (nginx) behind Caddy for HTTPS, and runs on its own
+DigitalOcean droplet. See [deploy/README.md](deploy/README.md).
 
 ## Pages
 
@@ -45,7 +59,10 @@ src/
     Layout.jsx        ticker, nav, footer
     PageTitle.jsx
   pages/              Home, Story, Goods, Gallery, Happenings, Contact
+  three/              3D scenes: hero, carousel, 3D polaroid, textures
   styles.css          theme tokens and all styles
+deploy/               nginx and Caddy config, droplet cloud-init, doctl script
+Dockerfile, docker-compose.yml
 ```
 
 Forms are front-end only for now. Hook them up to a backend or form service before launch.

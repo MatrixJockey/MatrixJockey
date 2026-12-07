@@ -1,0 +1,52 @@
+#cloud-config
+# First-boot setup for a fresh Ubuntu 24.04 droplet: installs Docker, opens
+# the firewall for SSH and web traffic, then pulls and starts the site.
+# Edit /etc/americanish.env on the droplet and run `americanish-deploy` to
+# change the domain or branch later.
+
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - ufw
+  - unattended-upgrades
+
+write_files:
+  - path: /etc/americanish.env
+    permissions: "0644"
+    content: |
+      REPO_URL=https://github.com/MatrixJockey/MatrixJockey.git
+      REPO_BRANCH=americanish-site
+      # ":80" serves plain HTTP on the droplet's IP. Set your domain here
+      # (e.g. "americanish.berlin, www.americanish.berlin") for automatic HTTPS.
+      SITE_ADDRESS=:80
+
+  - path: /usr/local/bin/americanish-deploy
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      # Fetch the latest site code and (re)start it. Safe to run any time.
+      set -eu
+      . /etc/americanish.env
+      SRC=/opt/americanish
+      if [ -d "$SRC/.git" ]; then
+        git -C "$SRC" fetch --depth 1 origin "$REPO_BRANCH"
+        git -C "$SRC" reset --hard FETCH_HEAD
+      else
+        git clone --depth 1 --branch "$REPO_BRANCH" "$REPO_URL" "$SRC"
+      fi
+      cd "$SRC/americanish"
+      printf 'SITE_ADDRESS=%s\n' "$SITE_ADDRESS" > .env
+      docker compose up -d --build --remove-orphans
+      docker image prune -f >/dev/null
+
+runcmd:
+  - systemctl enable --now docker
+  - ufw allow OpenSSH
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw allow 443/udp
+  - ufw --force enable
+  - /usr/local/bin/americanish-deploy
